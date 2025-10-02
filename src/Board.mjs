@@ -14,6 +14,9 @@ export class Board {
   }
 
   drop(s) {
+    if(this.state.includes("X")) {
+      throw new Error("already falling");
+    }
     this.state = `.X.\n...\n...\n`;
   }
 
