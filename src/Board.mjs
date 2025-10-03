@@ -23,6 +23,12 @@ export class Board {
   }
 
   tick() {
-    this.state = [`...`, `.X.`, `...`];
+    this.state[2] = this.state[1];
+    this.state[1] = this.state[0];
+    this.state[0] = `...`;
+  }
+
+  hasFalling() {
+    return true;
   }
 }
