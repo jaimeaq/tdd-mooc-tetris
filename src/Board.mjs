@@ -32,3 +32,11 @@ export class Board {
     return true;
   }
 }
+
+class Shape {
+  constructor(xPos, yPos, value) {
+    this.xPos = xPos;
+    this.yPos = yPos;
+    this.value = value;
+  }
+}
