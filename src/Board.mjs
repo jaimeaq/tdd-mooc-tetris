@@ -2,11 +2,13 @@ export class Board {
   width;
   height;
   state;
+  state2;
 
   constructor(width, height) {
     this.width = width;
     this.height = height;
     this.state = [`...`, `...`, `...`];
+    this.state2 = [];
   }
 
   toString() {
@@ -14,6 +16,7 @@ export class Board {
   }
 
   drop(s) {
+    s = new Shape(1, 1, s);
     for (let row of this.state) {
       if (row.includes("X")) {
         throw new Error("already falling");
@@ -38,5 +41,6 @@ class Shape {
     this.xPos = xPos;
     this.yPos = yPos;
     this.value = value;
+    this.isFalling = true;
   }
 }
