@@ -6,21 +6,23 @@ export class Board {
   constructor(width, height) {
     this.width = width;
     this.height = height;
-    this.state = `...\n...\n...\n`;
+    this.state = [`...`, `...`, `...`];
   }
 
   toString() {
-    return this.state;
+    return this.state.join("\n") + "\n";
   }
 
   drop(s) {
-    if(this.state.includes("X")) {
-      throw new Error("already falling");
+    for (let row of this.state) {
+      if (row.includes("X")) {
+        throw new Error("already falling");
+      }
     }
-    this.state = `.X.\n...\n...\n`;
+    this.state = [`.X.`, `...`, `...`];
   }
 
   tick() {
-    this.state = `...\n.X.\n...\n`;
+    this.state = [`...`, `.X.`, `...`];
   }
 }
