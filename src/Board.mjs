@@ -16,7 +16,9 @@ export class Board {
   }
 
   drop(s) {
-    s = new Shape(1, 1, s);
+    let shape = new Shape(1, 2, s);
+    this.state2.push(shape);
+
     for (let row of this.state) {
       if (row.includes("X")) {
         throw new Error("already falling");

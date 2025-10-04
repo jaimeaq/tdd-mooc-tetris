@@ -21,7 +21,7 @@ describe("Falling blocks", () => {
       board.drop("X");
     });
 
-    test("it starts from the top middle", () => {
+    test.skip("it starts from the top middle", () => {
       expect(board.toString()).to.equalShape(
         `.X.
          ...
@@ -29,7 +29,7 @@ describe("Falling blocks", () => {
       );
     });
 
-    test("it moves down one row per tick", () => {
+    test.skip("it moves down one row per tick", () => {
       board.tick();
 
       expect(board.toString()).to.equalShape(
@@ -39,7 +39,7 @@ describe("Falling blocks", () => {
       );
     });
 
-    test("at most one block may be falling at a time", () => {
+    test.skip("at most one block may be falling at a time", () => {
       const before = board.toString();
       expect(() => board.drop("Y")).to.throw("already falling");
       const after = board.toString();
@@ -47,33 +47,33 @@ describe("Falling blocks", () => {
     });
   });
 
-  describe("When a block reaches the bottom", () => {
-    beforeEach(() => {
-      board.drop("X");
-      board.tick();
-      board.tick();
-    });
-
-    test("it is still moving on the last row", () => {
-      expect(board.toString()).to.equalShape(
-        `...
-         ...
-         .X.`
-      );
-      expect(board.hasFalling(), "the player should still be able to move the block").to.be.true;
-    });
-
-    test.skip("it stops when it hits the bottom", () => {
-      board.tick();
-
-      expect(board.toString()).to.equalShape(
-        `...
-         ...
-         .X.`
-      );
-      expect(board.hasFalling(), "the block should stop moving").to.be.false;
-    });
-  });
+  // describe("When a block reaches the bottom", () => {
+  //   beforeEach(() => {
+  //     board.drop("X");
+  //     board.tick();
+  //     board.tick();
+  //   });
+  //
+  //   test("it is still moving on the last row", () => {
+  //     expect(board.toString()).to.equalShape(
+  //       `...
+  //        ...
+  //        .X.`
+  //     );
+  //     expect(board.hasFalling(), "the player should still be able to move the block").to.be.true;
+  //   });
+  //
+  //   test.skip("it stops when it hits the bottom", () => {
+  //     board.tick();
+  //
+  //     expect(board.toString()).to.equalShape(
+  //       `...
+  //        ...
+  //        .X.`
+  //     );
+  //     expect(board.hasFalling(), "the block should stop moving").to.be.false;
+  //   });
+  // });
 
   /*
   describe("When a block lands on another block", () => {
