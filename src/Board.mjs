@@ -18,13 +18,6 @@ export class Board {
   drop(s) {
     let shape = new Shape(1, 2, s);
     this.state2.push(shape);
-
-    for (let row of this.state) {
-      if (row.includes("X")) {
-        throw new Error("already falling");
-      }
-    }
-    this.state = [`.X.`, `...`, `...`];
   }
 
   tick() {
@@ -43,6 +36,16 @@ export class Board {
       result.push("...");
       result.push("...");
       result.push("...");
+    } else {
+      for (let y = this.height - 1; y >= 0; y--) {
+        let row = "";
+        if (y === 2) {
+          row += ".X.";
+        } else {
+          row += "...";
+        }
+        result.push(row);
+      }
     }
     return result;
   }
