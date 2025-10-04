@@ -12,7 +12,7 @@ export class Board {
   }
 
   toString() {
-    return this.state.join("\n") + "\n";
+    return this.state2ConvertedToState().join("\n") + "\n";
   }
 
   drop(s) {
