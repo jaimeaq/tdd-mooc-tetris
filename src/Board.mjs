@@ -36,6 +36,16 @@ export class Board {
   hasFalling() {
     return true;
   }
+
+  state2ConvertedToState() {
+    let result = [];
+    if (this.state2.length === 0) {
+      result.push("...");
+      result.push("...");
+      result.push("...");
+    }
+    return result;
+  }
 }
 
 class Shape {
