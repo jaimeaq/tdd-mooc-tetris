@@ -21,9 +21,11 @@ export class Board {
   }
 
   tick() {
-    this.state[2] = this.state[1];
-    this.state[1] = this.state[0];
-    this.state[0] = `...`;
+    for (let shape of this.state2) {
+      if (shape.isFalling) {
+        shape.fall();
+      }
+    }
   }
 
   hasFalling() {
@@ -57,5 +59,9 @@ class Shape {
     this.yPos = yPos;
     this.value = value;
     this.isFalling = true;
+  }
+
+  fall() {
+    this.yPos = this.yPos - 1;
   }
 }
