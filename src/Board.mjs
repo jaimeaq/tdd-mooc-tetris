@@ -41,10 +41,14 @@ export class Board {
     } else {
       for (let y = this.height - 1; y >= 0; y--) {
         let row = "";
-        if (y === 2) {
-          row += ".X.";
-        } else {
-          row += "...";
+        for (let x = 0; x < this.width; x++) {
+          for (let shape of this.state2) {
+            if (shape.yPos === y && shape.xPos === x) {
+              row += shape.value;
+            } else {
+              row += ".";
+            }
+          }
         }
         result.push(row);
       }
@@ -63,5 +67,9 @@ class Shape {
 
   fall() {
     this.yPos = this.yPos - 1;
+  }
+
+  stop() {
+    this.isFalling = false;
   }
 }
