@@ -10,27 +10,6 @@ export class Board {
   }
 
   toString() {
-    return this.state2ConvertedToState().join("\n") + "\n";
-  }
-
-  drop(s) {
-    let shape = new Shape(1, 2, s);
-    this.state.push(shape);
-  }
-
-  tick() {
-    for (let shape of this.state) {
-      if (shape.isFalling) {
-        shape.fall();
-      }
-    }
-  }
-
-  hasFalling() {
-    return true;
-  }
-
-  state2ConvertedToState() {
     let result = [];
     if (this.state.length === 0) {
       result.push("...");
@@ -51,7 +30,24 @@ export class Board {
         result.push(row);
       }
     }
-    return result;
+    return result.join("\n") + "\n";
+  }
+
+  drop(s) {
+    let shape = new Shape(1, 2, s);
+    this.state.push(shape);
+  }
+
+  tick() {
+    for (let shape of this.state) {
+      if (shape.isFalling) {
+        shape.fall();
+      }
+    }
+  }
+
+  hasFalling() {
+    return true;
   }
 }
 
