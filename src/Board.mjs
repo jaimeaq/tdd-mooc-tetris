@@ -51,8 +51,12 @@ export class Board {
   }
 
   hasFalling() {
-
-    return true;
+    for (let shape of this.state) {
+      if (shape.isFalling) {
+        return true;
+      }
+    }
+    return false;
   }
 }
 
