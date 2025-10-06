@@ -34,8 +34,12 @@ export class Board {
   }
 
   drop(s) {
-    let shape = new Shape(1, 2, s);
-    this.state.push(shape);
+    if (this.hasFalling()) {
+      throw new Error("already falling");
+    } else {
+      let shape = new Shape(1, 2, s);
+      this.state.push(shape);
+    }
   }
 
   tick() {
@@ -47,6 +51,7 @@ export class Board {
   }
 
   hasFalling() {
+
     return true;
   }
 }
