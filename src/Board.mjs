@@ -2,11 +2,16 @@ export class Board {
   width;
   height;
   state;
+  floor;
 
   constructor(width, height) {
     this.width = width;
     this.height = height;
     this.state = [];
+    this.floor = [];
+    for (let x = width - 1; x >= 0; x--) {
+      this.floor.push(0);
+    }
   }
 
   toString() {
