@@ -2,13 +2,11 @@ export class Board {
   width;
   height;
   state;
-  state2;
 
   constructor(width, height) {
     this.width = width;
     this.height = height;
-    this.state = [`...`, `...`, `...`];
-    this.state2 = [];
+    this.state = [];
   }
 
   toString() {
@@ -17,11 +15,11 @@ export class Board {
 
   drop(s) {
     let shape = new Shape(1, 2, s);
-    this.state2.push(shape);
+    this.state.push(shape);
   }
 
   tick() {
-    for (let shape of this.state2) {
+    for (let shape of this.state) {
       if (shape.isFalling) {
         shape.fall();
       }
@@ -34,7 +32,7 @@ export class Board {
 
   state2ConvertedToState() {
     let result = [];
-    if (this.state2.length === 0) {
+    if (this.state.length === 0) {
       result.push("...");
       result.push("...");
       result.push("...");
@@ -42,7 +40,7 @@ export class Board {
       for (let y = this.height - 1; y >= 0; y--) {
         let row = "";
         for (let x = 0; x < this.width; x++) {
-          for (let shape of this.state2) {
+          for (let shape of this.state) {
             if (shape.yPos === y && shape.xPos === x) {
               row += shape.value;
             } else {
