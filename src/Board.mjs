@@ -24,13 +24,14 @@ export class Board {
       for (let y = this.height - 1; y >= 0; y--) {
         let row = "";
         for (let x = 0; x < this.width; x++) {
+          let xy = ".";
           for (let shape of this.state) {
             if (shape.yPos === y && shape.xPos === x) {
-              row += shape.value;
-            } else {
-              row += ".";
+              xy = shape.value;
+              break;
             }
           }
+          row += xy;
         }
         result.push(row);
       }
@@ -50,7 +51,12 @@ export class Board {
   tick() {
     for (let shape of this.state) {
       if (shape.isFalling) {
-        shape.fall();
+        if (this.floor[shape.xPos] === shape.yPos) {
+          this.floor[shape.xPos] = shape.yPos + 1;
+          shape.stop();
+        } else {
+          shape.fall();
+        }
       }
     }
   }
