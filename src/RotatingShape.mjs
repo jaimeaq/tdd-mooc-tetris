@@ -1,7 +1,17 @@
 export class RotatingShape {
+  value;
+
+  constructor(value) {
+    this.value = value;
+  }
+
+  toString() {
+    return this.value;
+  }
+
   static fromString(shape) {
-    let result = RotatingShape.normalize(shape);
-    return result;
+    let value = RotatingShape.normalize(shape);
+    return new RotatingShape(value);
   }
 
   static normalize(s) {
