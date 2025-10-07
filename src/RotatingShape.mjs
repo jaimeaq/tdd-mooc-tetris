@@ -10,11 +10,18 @@ export class RotatingShape {
   }
 
   static fromString(shape) {
+
+
+
     let value = RotatingShape.normalize(shape);
     return new RotatingShape(value);
   }
 
   static normalize(s) {
     return s.replaceAll(" ", "").trim() + "\n";
+  }
+
+  rotateRight() {
+
   }
 }
