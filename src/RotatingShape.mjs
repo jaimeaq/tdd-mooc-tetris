@@ -44,7 +44,7 @@ export class RotatingShape {
       for (let y = 0; y < copy[x].length; y++) {
         rotatedRow += copy[y][x];
       }
-      result.push(rotatedRow);
+      result.push(rotatedRow.split(""));
     }
     return new RotatingShape(result);
   }
