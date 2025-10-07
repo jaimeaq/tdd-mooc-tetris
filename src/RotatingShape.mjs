@@ -1,3 +1,5 @@
+import { normalize } from "../test/testing.mjs";
+
 export class RotatingShape {
   value;
 
@@ -6,15 +8,22 @@ export class RotatingShape {
   }
 
   toString() {
-    return this.value;
+    let result = "";
+    for (let row of this.value) {
+      result += row.join("") + "\n";
+    }
+    return normalize(result);
   }
 
   static fromString(shape) {
+    let normalized = RotatingShape.normalize(shape);
+    let rows = normalized.split("\n");
 
-
-
-    let value = RotatingShape.normalize(shape);
-    return new RotatingShape(value);
+    let result = [];
+    for (let row of rows) {
+      result.push(row.split(""));
+    }
+    return new RotatingShape(result);
   }
 
   static normalize(s) {
@@ -22,6 +31,5 @@ export class RotatingShape {
   }
 
   rotateRight() {
-
   }
 }
