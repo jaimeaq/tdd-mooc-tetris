@@ -37,9 +37,16 @@ export class RotatingShape {
       copy.pop();
     }
 
-    return RotatingShape.fromString(`GDA
-       HEB
-       IFC`);
+    copy.reverse();
+    const result = [];
+    for (let x = 0; x < copy.length; x++) {
+      let rotatedRow = "";
+      for (let y = 0; y < copy[x].length; y++) {
+        rotatedRow += copy[y][x];
+      }
+      result.push(rotatedRow);
+    }
+    return new RotatingShape(result);
   }
 
   rotateLeft() {
