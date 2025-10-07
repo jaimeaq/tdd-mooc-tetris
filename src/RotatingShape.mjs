@@ -36,4 +36,10 @@ export class RotatingShape {
        HEB
        IFC`);
   }
+
+  rotateLeft() {
+    return RotatingShape.fromString(`CFI
+       BEH
+       ADG`);
+  }
 }
