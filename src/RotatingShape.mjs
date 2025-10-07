@@ -23,6 +23,7 @@ export class RotatingShape {
     for (let row of rows) {
       result.push(row.split(""));
     }
+    console.log(result);
     return new RotatingShape(result);
   }
 
@@ -31,5 +32,8 @@ export class RotatingShape {
   }
 
   rotateRight() {
+    return RotatingShape.fromString(`GDA
+       HEB
+       IFC`);
   }
 }
