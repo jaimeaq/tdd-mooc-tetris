@@ -50,8 +50,22 @@ export class RotatingShape {
   }
 
   rotateLeft() {
-    return RotatingShape.fromString(`CFI
-       BEH
-       ADG`);
+    const copy = this.value.map((row) => [...row]);
+
+    if (copy[this.value.length - 1].length === 0) {
+      copy.pop();
+    }
+
+    const result = [];
+    for (let x = copy.length - 1; x >= 0; x--) {
+      let rotatedRow = "";
+      for (let y = 0; y < copy[x].length; y++) {
+        rotatedRow += copy[y][x];
+      }
+      result.push(rotatedRow.split(""));
+    }
+    console.log(result);
+
+    return new RotatingShape(result);
   }
 }
