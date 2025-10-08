@@ -56,8 +56,6 @@ export class RotatingShape {
       }
       result.push(rotatedRow.split(""));
     }
-    console.log(result);
-
     return new RotatingShape(result);
   }
 
