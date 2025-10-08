@@ -31,11 +31,7 @@ export class RotatingShape {
   }
 
   rotateRight() {
-    const copy = this.value.map((row) => [...row]);
-
-    if (copy[this.value.length - 1].length === 0) {
-      copy.pop();
-    }
+    const copy = this.copyAndPopLastElementIfEmpty();
 
     copy.reverse();
     const result = [];
@@ -50,11 +46,7 @@ export class RotatingShape {
   }
 
   rotateLeft() {
-    const copy = this.value.map((row) => [...row]);
-
-    if (copy[this.value.length - 1].length === 0) {
-      copy.pop();
-    }
+    const copy = this.copyAndPopLastElementIfEmpty();
 
     const result = [];
     for (let x = copy.length - 1; x >= 0; x--) {
@@ -67,5 +59,14 @@ export class RotatingShape {
     console.log(result);
 
     return new RotatingShape(result);
+  }
+
+  copyAndPopLastElementIfEmpty() {
+    const copy = this.value.map((row) => [...row]);
+
+    if (copy[this.value.length - 1].length === 0) {
+      copy.pop();
+    }
+    return copy;
   }
 }
